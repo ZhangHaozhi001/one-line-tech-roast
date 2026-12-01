@@ -4,25 +4,17 @@
 [![rank](https://make.fun/badge/u-hamsyh-one-line-tech-roast-9db19b54/ZhangHaozhi001/one-line-tech-roast/rank.svg)](https://make.fun/bounty/u-hamsyh-one-line-tech-roast-9db19b54/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-one-line-tech-roast-9db19b54)
 [![reward](https://make.fun/badge/u-hamsyh-one-line-tech-roast-9db19b54/ZhangHaozhi001/one-line-tech-roast/reward.svg)](https://make.fun/bounty/u-hamsyh-one-line-tech-roast-9db19b54?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-one-line-tech-roast-9db19b54)
 
-This repository holds a tiny single-purpose program written for the make.fun **One-Line Tech Roast** competition: it emits exactly one carefully crafted sentence as its entry.
+本仓库是 make.fun One-Line Tech Roast 竞赛的参赛程序，只输出一句精心打磨的吐槽台词。
 
 ## The Entry
 
-> The AI passed the bar exam, the medical boards, and the Turing test, but it still counts fingers like a toddler at a magic show.
+> We taught the AI to drive, park and merge, but it still needs me to prove I am not a robot by finding every blurry bicycle on the internet.
 
-The joke lands on a familiar contrast. Modern models can clear professional exams that take humans years to prepare for, yet the classic image-generation giveaway — an extra finger here, a missing one there — still betrays them in the simplest possible way.
+We have already trusted artificial intelligence with some of the hardest jobs on the road: steering through traffic, sliding into a tight parking spot, and merging onto a busy highway. Yet the moment a human wants to log in somewhere, the roles flip completely. The machine sits in judgment while the person has to pass a test, hunting through a grid of grainy little photos for every half-hidden bicycle. The absurdity is the inversion: the technology that learned to drive still cannot tell whether the driver is human, so the driver keeps doing unpaid vision homework for the robot that was supposed to serve them.
 
 ## How It Works
 
-The program stores the sentence in a constant, checks it before doing anything else, and then writes it to `/output/entry.txt` with a single trailing newline.
-
-Validation rejects an entry that:
-
-- contains a line break or carriage return, because the entry must stay on one line;
-- is empty or longer than 160 characters;
-- uses any character outside printable ASCII (0x20–0x7E).
-
-If a check fails, the program prints the reason to stderr and exits with a non-zero status instead of writing a bad file.
+The program keeps the roast line in a single constant and validates it before writing anything. The checks run in order: the entry must be a single line with no newline or carriage return, it must be between 1 and 160 characters long, and it may only use printable ASCII characters. If any check fails, the program prints the reason to stderr and exits with a non-zero status code without writing a file. When every check passes, it makes sure the `/output` directory exists, creating it recursively if needed, and writes the entry to `/output/entry.txt` followed by exactly one trailing newline.
 
 ## Running It
 
@@ -32,8 +24,8 @@ You need Node.js 22 or newer. From the repository root, run:
 node main.ts
 ```
 
-Node 22 can execute this TypeScript file directly, so there is no build step and no dependency to install. On success the program creates `/output/` if needed and writes the entry file there.
+There is no build step and there are no dependencies to install.
 
 ## License
 
-MIT — see the [LICENSE](LICENSE) file for the full text.
+This project is released under the MIT License; see the [LICENSE](LICENSE) file for the full text.
