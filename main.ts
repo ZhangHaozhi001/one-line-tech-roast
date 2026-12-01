@@ -25,7 +25,7 @@ function assertGate(text: string): void {
     throw new Error("entry must be a single line");
   }
   if (!/^[\x20-\x7E]+$/.test(text)) {
-    throw new Error("entry must be printable ASCII");
+    throw new Error("entry must be printable ASCII (characters 0x20-0x7E)");
   }
   if (text.trim().length === 0) {
     throw new Error("entry must not be only whitespace");
